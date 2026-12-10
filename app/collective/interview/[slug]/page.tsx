@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import fs from "fs";
 import path from "path";
 import Image from "next/image";
@@ -88,6 +89,31 @@ export function generateStaticParams() {
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+const baseUrl = "https://unitedstudiocollective.com";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const member = getAllMembers().find((m) => artistToSlug(m.name) === slug);
+  if (!member) {
+    return { title: "Interview Not Found" };
+  }
+  const url = `${baseUrl}/collective/interview/${slug}/`;
+  const title = `${member.name} Interview`;
+  const description = member.bio || `Watch our interview with ${member.name} of United Studio Collective.`;
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | United Studio Collective`,
+      description,
+      url,
+    },
+    alternates: {
+      canonical: url,
+    },
+  };
 }
 
 export default async function InterviewPage({ params }: PageProps) {

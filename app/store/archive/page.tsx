@@ -10,10 +10,21 @@ import {
   getArchivedNotice,
 } from "../../lib/store-data";
 
+const baseUrl = "https://unitedstudiocollective.com";
+
 export const metadata = {
-  title: "Archive | United Studio Collective",
+  title: "Archive",
   description:
     "Past catalog photographs from artists previously featured by United Studio Collective. Reach out directly if you'd like to purchase a piece from the archive.",
+  openGraph: {
+    title: "Archive | United Studio Collective",
+    description:
+      "Past catalog photographs from artists previously featured by United Studio Collective. Reach out directly if you'd like to purchase a piece from the archive.",
+    url: `${baseUrl}/store/archive/`,
+  },
+  alternates: {
+    canonical: `${baseUrl}/store/archive/`,
+  },
 };
 
 export default function ArchivePage() {

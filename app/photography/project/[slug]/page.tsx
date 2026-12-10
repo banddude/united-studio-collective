@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../../../components/Header";
@@ -49,6 +50,30 @@ function getMediumPhotoPath(src: string): string {
     return src;
   }
   return `${dir}/medium_${file}`;
+}
+
+const baseUrl = "https://unitedstudiocollective.com";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = (photographyData.projects as Project[])?.find((p) => p.slug === slug);
+  if (!project) {
+    return { title: "Project Not Found" };
+  }
+  const url = `${baseUrl}/photography/project/${slug}/`;
+  const description = project.description || `${project.name} photography project by United Studio Collective.`;
+  return {
+    title: project.name,
+    description,
+    openGraph: {
+      title: `${project.name} | United Studio Collective`,
+      description,
+      url,
+    },
+    alternates: {
+      canonical: url,
+    },
+  };
 }
 
 export default async function ProjectGalleryPage({ params }: PageProps) {
