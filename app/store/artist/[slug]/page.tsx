@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Header from "../../../components/Header";
@@ -24,6 +25,31 @@ export function generateStaticParams() {
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+const baseUrl = "https://unitedstudiocollective.com";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const artist = slugToArtist(slug);
+  if (!artist) {
+    return { title: "Artist Not Found" };
+  }
+  const url = `${baseUrl}/store/artist/${slug}/`;
+  const title = `${artist} Prints`;
+  const description = `Fine art photography prints by ${artist}, available at United Studio Collective.`;
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | United Studio Collective`,
+      description,
+      url,
+    },
+    alternates: {
+      canonical: url,
+    },
+  };
 }
 
 export default async function ArtistStorePage({ params }: PageProps) {

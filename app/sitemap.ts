@@ -38,7 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "about/",
-    "cart/",
     "collective/",
     "contact/",
     "fashion-film-production/",

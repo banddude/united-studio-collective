@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, ExternalLink, Headphones } from "lucide-react";
@@ -5,6 +6,23 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ServicesBanner from "../components/ServicesBanner";
 import collectiveData from "../../content/collective.json";
+
+const baseUrl = "https://unitedstudiocollective.com";
+
+export const metadata: Metadata = {
+  title: "The Collective",
+  description:
+    "Meet the filmmakers, photographers, and visual artists of United Studio Collective in Los Angeles.",
+  openGraph: {
+    title: "The Collective | United Studio Collective",
+    description:
+      "Meet the filmmakers, photographers, and visual artists of United Studio Collective in Los Angeles.",
+    url: `${baseUrl}/collective/`,
+  },
+  alternates: {
+    canonical: `${baseUrl}/collective/`,
+  },
+};
 
 interface Member {
   name: string;
